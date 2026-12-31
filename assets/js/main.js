@@ -1323,7 +1323,7 @@ function buildContact(t) {
   var payRows = [];
   if (pay.wechatQr) payRows.push({ icon: "💬", label: (zh ? "微信支付" : "WeChat Pay"), qr: pay.wechatQr });
   if (pay.alipayQr) payRows.push({ icon: "💚", label: (zh ? "支付宝" : "Alipay"), qr: pay.alipayQr });
-  if (pay.alipay) payRows.push({ icon: "💚", label: t.contact.payAlipay, value: pay.alipay + (pay.alipayName ? "（" + pay.alipayName + "）" : "") });
+  else if (pay.alipay) payRows.push({ icon: "💚", label: t.contact.payAlipay, value: pay.alipay + (pay.alipayName ? "（" + pay.alipayName + "）" : "") });
   if (pay.bankCard) {
     var bankVal = pay.bankCard;
     if (pay.bankName) bankVal = pay.bankName + " · " + bankVal;
